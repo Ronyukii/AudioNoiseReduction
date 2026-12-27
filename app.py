@@ -1320,6 +1320,11 @@ def _parse_args() -> argparse.Namespace:
         action="store_true",
         help="Create a public Gradio share link.",
     )
+    parser.add_argument(
+        "--inbrowser",
+        action="store_true",
+        help="Automatically open the app in the default web browser.",
+    )
     return parser.parse_args()
 
 
@@ -1337,6 +1342,8 @@ def main() -> None:
         launch_kwargs["server_port"] = args.port
     if args.share:
         launch_kwargs["share"] = True
+    if args.inbrowser:
+        launch_kwargs["inbrowser"] = True
     app.launch(**launch_kwargs)
 
 

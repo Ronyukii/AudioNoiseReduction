@@ -525,3 +525,19 @@ class TestGenerateSampleWav:
             generate_sample_wav.generate_demo_wav(tmp_path / "x.wav", noise_amp=-0.1)
         with pytest.raises(ValueError, match="noise_freq_hz"):
             generate_sample_wav.generate_demo_wav(tmp_path / "x.wav", noise_freq_hz=-5.0)
+
+
+class TestAppCliAndLaunchers:
+    def test_parse_args_supports_inbrowser_flag(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(sys, "argv", ["app.py"])
+        args_default = app._parse_args()
+        assert args_default.inbrowser is False
+
+        monkeypatch.setattr(sys, "argv", ["app.py", "--inbrowser", "--port", "7861"])
+        args_enabled = app._parse_args()
+        assert args_enabled.inbrowser is True
+        assert args_enabled.port == 7861
+
+    def test_one_click_launcher_files_exist(self) -> None:
+        for name in ("run_app.bat", "generate_demo.bat", "run_tests.bat", "run_app.sh"):
+            assert (REPO_ROOT / name).is_file(), f"Missing launcher: {name}"
