@@ -86,5 +86,5 @@ Install `pytest` into the virtual environment (kept out of runtime `requirements
 - `dsp.py` — WAV loading/validation, stereo-to-mono conversion, SciPy SOS filter design & `sosfiltfilt`, single-sided FFT, clipping analysis, and noise reduction metrics.
 - `plotting.py` — Time-domain waveform, single-sided FFT, 4-family comparison grid, and filter-order effective zero-phase response plots.
 - `generate_sample_wav.py` — Standalone script and reusable helper (`generate_demo_wav`) to synthesize a noisy 16-bit PCM demo WAV with mains hum and mild hiss.
-- `tests/` — Automated `pytest` test suite covering DSP, plotting, and sample generation.
+- `tests/` — Automated `pytest` test suite covering DSP, plotting, Gradio GUI callbacks (`app.py`), and demo WAV generation.
 - `requirements.txt` — Runtime Python dependencies (`numpy`, `scipy`, `matplotlib`, `gradio`).
