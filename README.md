@@ -6,6 +6,25 @@ A Python + SciPy + Gradio GUI application for reducing unwanted audio noise usin
 
 ## Quick Start
 
+### One-Click Launch (Recommended)
+
+**Windows (double-click in File Explorer or run from terminal):**
+
+- **`run_app.bat`** — Automatically sets up `.venv`, installs dependencies if needed, launches the Gradio GUI, and opens it in your browser.
+- **`generate_demo.bat`** — Generates the 30-second synthetic noisy demo WAV (`sample_noisy_audio.wav`, 50 Hz mains hum) with one click.
+- **`run_tests.bat`** — Installs `pytest` if needed and runs the full automated test suite.
+
+**macOS / Linux:**
+
+```bash
+chmod +x run_app.sh
+./run_app.sh
+```
+
+---
+
+### Manual Setup (Optional)
+
 ### 1. Create a virtual environment and install dependencies
 
 **Windows (PowerShell):**
@@ -82,6 +101,9 @@ Install `pytest` into the virtual environment (kept out of runtime `requirements
 
 ## Project Files
 
+- `run_app.bat` / `run_app.sh` — One-click launchers (auto-create `.venv`, install dependencies, start `app.py`, and open the browser).
+- `generate_demo.bat` — One-click Windows script to generate the 30 s demo WAV.
+- `run_tests.bat` — One-click Windows script to run the `pytest` suite.
 - `app.py` — Gradio web GUI (3 tabs: Single Filter, Compare All 4 Families, Filter-Order Experiment).
 - `dsp.py` — WAV loading/validation, stereo-to-mono conversion, SciPy SOS filter design & `sosfiltfilt`, single-sided FFT, clipping analysis, and noise reduction metrics.
 - `plotting.py` — Time-domain waveform, single-sided FFT, 4-family comparison grid, and filter-order effective zero-phase response plots.
