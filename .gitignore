@@ -1,0 +1,16 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated outputs & demo audio
+outputs/
+sample_noisy_audio.wav
+
+# OS metadata
+.DS_Store
+Thumbs.db

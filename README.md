@@ -1,32 +1,90 @@
 # CSC567 Group Project — Audio Noise Reduction Using Digital Filters
 
-A simple Python + SciPy + Gradio GUI application for reducing unwanted audio noise using four practical IIR digital filter families (**Butterworth**, **Chebyshev I**, **Chebyshev II**, and **Elliptic**) applied in the time domain (`scipy.signal.sosfiltfilt`) and analyzed via single-sided FFT (`scipy.fft.rfft`).
+A Python + SciPy + Gradio GUI application for reducing unwanted audio noise using four practical IIR digital filter families (**Butterworth**, **Chebyshev I**, **Chebyshev II**, and **Elliptic**) applied in the time domain with zero-phase filtering (`scipy.signal.sosfiltfilt`) and analyzed via single-sided FFT (`scipy.fft.rfft`).
 
 ---
 
 ## Quick Start
 
-1. Activate the virtual environment and generate the synthetic demo WAV (if not already created):
+### 1. Create a virtual environment and install dependencies
 
-   ```powershell
-   .\.venv\Scripts\python.exe generate_sample_wav.py
-   ```
+**Windows (PowerShell):**
 
-2. Launch the Gradio GUI:
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-   ```powershell
-   .\.venv\Scripts\python.exe app.py
-   ```
+**macOS / Linux:**
 
-3. Open the local URL printed in the terminal (for example `http://127.0.0.1:7860`) in your browser.
+```bash
+python3 -m venv .venv
+./.venv/bin/python -m pip install --upgrade pip
+./.venv/bin/python -m pip install -r requirements.txt
+```
+
+### 2. Optional: Generate a synthetic demo WAV
+
+You can click **Load Demo WAV** directly inside the GUI, or generate a demo file from the CLI:
+
+**Windows (PowerShell):**
+
+```powershell
+.\.venv\Scripts\python.exe generate_sample_wav.py
+```
+
+**macOS / Linux:**
+
+```bash
+./.venv/bin/python generate_sample_wav.py
+```
+
+Available CLI options: `--output`, `--duration`, `--sample-rate`, `--noise-freq`.
+
+### 3. Launch the Gradio GUI
+
+**Windows (PowerShell):**
+
+```powershell
+.\.venv\Scripts\python.exe app.py
+```
+
+**macOS / Linux:**
+
+```bash
+./.venv/bin/python app.py
+```
+
+Open the local URL printed in the terminal (for example `http://127.0.0.1:7860`) in your browser.
+
+---
+
+## Running Tests
+
+Install `pytest` into the virtual environment (kept out of runtime `requirements.txt`):
+
+**Windows (PowerShell):**
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install pytest
+.\.venv\Scripts\python.exe -m pytest
+```
+
+**macOS / Linux:**
+
+```bash
+./.venv/bin/python -m pip install pytest
+./.venv/bin/python -m pytest
+```
 
 ---
 
 ## Project Files
 
 - `app.py` — Gradio web GUI (3 tabs: Single Filter, Compare All 4 Families, Filter-Order Experiment).
-- `dsp.py` — WAV loading/validation, stereo-to-mono conversion, SciPy SOS filter design & `sosfiltfilt`, single-sided FFT, and noise reduction metrics.
-- `plotting.py` — Time-domain waveform, single-sided FFT, 4-family grid, and filter-order frequency response plots.
-- `requirements.txt` — Python dependencies (`numpy`, `scipy`, `matplotlib`, `gradio`).
-
----
+- `dsp.py` — WAV loading/validation, stereo-to-mono conversion, SciPy SOS filter design & `sosfiltfilt`, single-sided FFT, clipping analysis, and noise reduction metrics.
+- `plotting.py` — Time-domain waveform, single-sided FFT, 4-family comparison grid, and filter-order effective zero-phase response plots.
+- `generate_sample_wav.py` — Standalone script and reusable helper (`generate_demo_wav`) to synthesize a noisy 16-bit PCM demo WAV with mains hum and mild hiss.
+- `tests/` — Automated `pytest` test suite covering DSP, plotting, and sample generation.
+- `requirements.txt` — Runtime Python dependencies (`numpy`, `scipy`, `matplotlib`, `gradio`).
