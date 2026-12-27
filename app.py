@@ -462,6 +462,15 @@ def _create_filter_controls(
     )
 
 
+def _channel_conversion_note(audio: AudioData) -> str:
+    """Format an upload status suffix describing mono conversion when applicable."""
+    if not audio.converted_to_mono:
+        return ""
+    if audio.original_channels == 2:
+        return " (Stereo converted to mono)"
+    return f" ({audio.original_channels}-channel converted to mono)"
+
+
 def on_file_upload(
     file_obj: Any,
     overview_max_freq_hz: float = 500.0,
@@ -496,7 +505,7 @@ def on_file_upload(
         overview_fig = plot_original_overview(
             audio, freqs, mag_before, max_freq_hz=clean_max_freq
         )
-        note = " (Stereo converted to mono)" if audio.converted_to_mono else ""
+        note = _channel_conversion_note(audio)
         return (
             format_audio_metadata(audio),
             f"**Status:** Loaded `{audio.filename}` ({audio.duration_sec:.2f} s @ {audio.sample_rate:,} Hz){note}.",
@@ -538,7 +547,7 @@ def on_file_upload(
         "mag_before": mag_before,
         "mono_playback_path": saved_mono,
     }
-    note = " (Stereo converted to mono)" if audio.converted_to_mono else ""
+    note = _channel_conversion_note(audio)
     return (
         format_audio_metadata(audio),
         f"**Status:** Loaded `{audio.filename}` ({audio.duration_sec:.2f} s @ {audio.sample_rate:,} Hz){note}.",
